@@ -373,7 +373,7 @@ if find . -maxdepth 1 -name '*.deb' | grep -q .; then
   fi
   _cs_file="${_main_pkg_base}.sha256"
   sha256sum ./*.deb > "${_cs_file}"
-  sed -i "s|./||s" "${_cs_file}"
+  sed -i "s|./||g" "${_cs_file}"
   cp -fv ./*.deb "${_target_dir}"
 else
   echo "$0: No DEB files generated!" >&2
@@ -381,7 +381,7 @@ else
 fi
 if find . -maxdepth 1 -name '*.ddeb' | grep -q .; then
   sha256sum ./*.ddeb >> "${_main_pkg_base}.sha256"
-  sed -i "s|./||s" "${_main_pkg_base}.sha256"
+  sed -i "s|./||g" "${_main_pkg_base}.sha256"
   cp -fv ./*.ddeb "${_target_dir}"
 fi
 cp -f "${_main_pkg_base}.sha256" "${_target_dir}"
