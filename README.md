@@ -162,7 +162,7 @@ for that purpose in the future.
 
    ```shell
    sudo apt install -y \
-      autoconf automake build-essential debhelper asciidoc xmlto psmisc
+        autoconf automake build-essential debhelper asciidoc xmlto psmisc
    ```
 
 2. Run packaging script with package tag, for example:
