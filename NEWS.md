@@ -1,5 +1,16 @@
 # NEWS
 
+## libmodbus-e2e 1.2.1 (2026-12-19)
+
+Changes integrated from the upstream libmodbus:
+
+- Not meged yet: [Fix freeaddrinfo(NULL) in _modbus_tcp_pi_connect](https://github.com/stephane/libmodbus/pull/853)
+
+Additional changes made by End 2 End Technologies LLC:
+
+- Fixed minor issues in header files.
+- Fixed copyright notices.
+
 ## libmodbus-e2e 1.2.0 (2026-12-18)
 
 Changes integrated from the upstream libmodbus:
