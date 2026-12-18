@@ -10,6 +10,7 @@ Additional changes made by End 2 End Technologies LLC:
 
 - Added constant `MODBUS_TCP_DEFAULT_SECURE_PORT`.
 - Added constant `MODBUS_READ_REGISTERS_FLAG_NONE`.
+- Added constants `MODBUS_NORMAL_MAX_SLAVE` and `MODBUS_EXTENDED_MAX_SLAVE`.
 
 ## libmodbus-e2e 1.1.0 (2026-10-01)
 
