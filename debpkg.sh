@@ -284,14 +284,16 @@ if [[ -n "${_commit}" ]]; then
   # Follow convention described here: https://wiki.debian.org/Versioning
   _version="${_major}.${_minor}.${_patch}~git${_ts_now}.${_commit}-1"
   mv -f debian/changelog debian/changelog.original
-  echo "libmodbus-e2e (${_version}) unstable; urgency=medium" >debian/changelog
-  echo "" >>debian/changelog
-  echo "  * Intermediate build." >>debian/changelog
-  echo "" >>debian/changelog
-  _dt=$(date -u -R)
-  echo " -- End 2 End Technologies <support@e2etechinc.com>  ${_dt}" >>debian/changelog
-  echo "" >>debian/changelog
-  cat debian/changelog.original >>debian/changelog
+  {
+    echo "libmodbus-e2e (${_version}) unstable; urgency=medium" 
+    echo ""
+    echo "  * Intermediate build."
+    echo ""
+    _dt=$(date -u -R)
+    echo " -- End 2 End Technologies <support@e2etechinc.com>  ${_dt}"
+    echo ""
+    cat debian/changelog.original
+  } >debian/changelog
   rm -f debian/changelog.original
   echo "==============================================="
   echo "VERSION: ${_version}"
@@ -370,15 +372,17 @@ if find . -maxdepth 1 -name '*.deb' | grep -q .; then
     exit 1
   fi
   _cs_file="${_main_pkg_base}.sha256"
-  sha256sum *.deb > "${_main_pkg_base}.sha256"
-  cp -fv *.deb "${_target_dir}"
+  sha256sum ./*.deb > "${_cs_file}"
+  sed -i "s|./||s" "${_cs_file}"
+  cp -fv ./*.deb "${_target_dir}"
 else
   echo "$0: No DEB files generated!" >&2
   exit 1
 fi
 if find . -maxdepth 1 -name '*.ddeb' | grep -q .; then
-  sha256sum *.ddeb >> "${_main_pkg_base}.sha256"
-  cp -fv *.ddeb "${_target_dir}"
+  sha256sum ./*.ddeb >> "${_main_pkg_base}.sha256"
+  sed -i "s|./||s" "${_main_pkg_base}.sha256"
+  cp -fv ./*.ddeb "${_target_dir}"
 fi
 cp -f "${_main_pkg_base}.sha256" "${_target_dir}"
 
