@@ -135,7 +135,17 @@ for that purpose in the future.
    git push
    ```
 
-2. Add new entry into [changelog](debian/changelog), commit and push it.
+2. Edit [symbols files](debian/libmodbus-e2e0.symbols) if some functions added or removed.
+
+   ```shell
+   vim debian/libmodbus-e2e0.symbols
+   # add new entries
+   git add debian/libmodbus-e2e0.symbols
+   git commit -m "Update symbols for package vX.Y.Z-D"
+   git push
+   ```
+
+3. Add new entry into [changelog](debian/changelog), commit and push it.
 
    ```shell
    vim debian/changelog
@@ -145,11 +155,11 @@ for that purpose in the future.
    git push
    ```
 
-3. Test package build (see further instructions in this document), fix any issues.
+4. Test package build (see further instructions in this document), fix any issues.
 
-4. Make sure all your changes committed and pushed.
+5. Make sure all your changes committed and pushed.
 
-5. Put new package tag and push it.
+6. Put new package tag and push it.
 
    ```shell
    git tag debian/vX.Y.Z-D
@@ -168,7 +178,7 @@ for that purpose in the future.
 2. Run packaging script with package tag, for example:
 
    ```shell
-   ./debpkg.sh debian/v1.1.0-1
+   ./debpkg.sh debian/vX.Y.Z-D
    ```
 
 Resulting `deb` and possibly `ddeb` package files will appear in the
