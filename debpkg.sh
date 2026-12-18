@@ -3,11 +3,11 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
 #
 # libmodbus-e2e - Fork of the libmodbus library.
-# Copyright (c) End 2 End Technologies LLC, 2025. All rights reserved.
+# Copyright (c) End 2 End Technologies LLC, 2025-2026. All rights reserved.
 #
 # debpkg.sh
 #
-# Build Debian packages.
+# Build Debian package.
 ###############################################################################
 
 set -eo pipefail
@@ -363,10 +363,10 @@ _ts=$(date -u +%Y%m%d-%H%M%S)
 _target_dir="$HOME/Packages/libmodus-e2e-${_v1}-${_os_id}-${_os_ver}-${_arch}-${_ts}"
 mkdir -p "${_target_dir}"
 if find . -maxdepth 1 -name '*.deb' | grep -q .; then
-  _main_pkg_search="libmodbus-e2e0"
-  _main_pkg_base=$(find . -maxdepth 1 -name '*.deb' | grep "${_main_pkg_search}" | grep -v dbgsym | sed 's|./||g' | sed 's|.deb||g')
+  _main_pkg_begin="libmodbus-e2e0"
+  _main_pkg_base=$(find . -maxdepth 1 -name '*.deb' | grep "${_main_pkg_begin}" | grep -v dbgsym | sed 's|\./||g' | sed 's|\.deb||g')
   if [[ -z "${_main_pkg_base}" ]]; then
-    echo "$0: Main package (containing with ${_main_pkg_search}) not found." >&2
+    echo "$0: Main package (containing with ${_main_pkg_begin}) not found." >&2
     exit 1
   fi
   _cs_file="${_main_pkg_base}.sha256"

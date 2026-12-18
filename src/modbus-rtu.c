@@ -77,7 +77,8 @@ static const uint8_t table_crc_lo[] = {
  * internal slave ID in slave mode */
 static int _modbus_set_slave(modbus_t *ctx, int slave)
 {
-    int max_slave = (ctx->quirks & MODBUS_QUIRK_MAX_SLAVE) ? 255 : 247;
+    const int max_slave = (ctx->quirks & MODBUS_QUIRK_MAX_SLAVE)
+        ? MODBUS_EXTENDED_MAX_SLAVE : MODBUS_NORMAL_MAX_SLAVE;
 
     /* Broadcast address is 0 (MODBUS_BROADCAST_ADDRESS) */
     if (slave >= 0 && slave <= max_slave) {
@@ -1396,4 +1397,15 @@ modbus_new_rtu(const char *device, int baud, char parity, int data_bit, int stop
     ctx_rtu->confirmation_to_ignore = FALSE;
 
     return ctx;
+}
+
+int modbus_is_rtu(const modbus_t *ctx, int *result)
+{
+    if (ctx == NULL || result == NULL) {
+        errno = EINVAL;
+        return -1;
+    }
+
+    *result = ctx->backend == &_modbus_rtu_backend;
+    return 0;
 }

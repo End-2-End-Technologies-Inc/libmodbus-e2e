@@ -37,7 +37,7 @@ successful. Otherwise it shall return -1 and set errno.
 - [modbus_read_registers](modbus_read_registers.md)
 - [modbus_read_registers2](modbus_read_registers2.md)
 
-## Copyright
+## Copyright Notices
 
 This page is modified by End 2 End Technologies, LLC.
 

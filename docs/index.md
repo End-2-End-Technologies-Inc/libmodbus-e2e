@@ -296,7 +296,7 @@ Free use of this software is granted under the terms of the GNU Lesser General
 Public License (LGPL v2.1+). For details see the file `COPYING.LESSER` included
 with the libmodbus_e2e distribution.
 
-## Copyright
+## Copyright Notices
 
 This page is modified by End 2 End Technologies, LLC.
 

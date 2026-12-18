@@ -31,8 +31,9 @@ MODBUS_BEGIN_DECLS
 #endif
 #endif
 
-#define MODBUS_TCP_DEFAULT_PORT 502
-#define MODBUS_TCP_SLAVE        0xFF
+#define MODBUS_TCP_DEFAULT_PORT           502
+#define MODBUS_TCP_DEFAULT_SECURE_PORT    802
+#define MODBUS_TCP_SLAVE                  0xFF
 
 /* Modbus_Application_Protocol_V1_1b.pdf Chapter 4 Section 1 Page 5
  * TCP MODBUS ADU = 253 bytes + MBAP (7 bytes) = 260 bytes
@@ -46,6 +47,10 @@ MODBUS_API int modbus_tcp_accept(modbus_t *ctx, int *s);
 MODBUS_API modbus_t *modbus_new_tcp_pi(const char *node, const char *service);
 MODBUS_API int modbus_tcp_pi_listen(modbus_t *ctx, int nb_connection);
 MODBUS_API int modbus_tcp_pi_accept(modbus_t *ctx, int *s);
+
+MODBUS_API int modbus_is_any_tcp(const modbus_t *ctx, int *result);
+MODBUS_API int modbus_is_tcpv4_only(const modbus_t *ctx, int *result);
+MODBUS_API int modbus_is_tcp_pi(const modbus_t *ctx, int *result);
 
 MODBUS_END_DECLS
 

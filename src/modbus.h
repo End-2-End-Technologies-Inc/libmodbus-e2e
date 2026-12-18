@@ -189,8 +189,12 @@ typedef enum {
     MODBUS_QUIRK_ALL = 0xFF
 } modbus_quirks;
 
-#define MODBUS_READ_REGISTERS_FLAG_INCLUDE_LEADING_VALUE 0x01
-#define MODBUS_READ_REGISTERS_FLAG_SWAP_BYTES 0x02
+#define MODBUS_NORMAL_MAX_SLAVE      247
+#define MODBUS_EXTENDED_MAX_SLAVE    255
+
+#define MODBUS_READ_REGISTERS_FLAG_NONE                     0x00
+#define MODBUS_READ_REGISTERS_FLAG_INCLUDE_LEADING_VALUE    0x01
+#define MODBUS_READ_REGISTERS_FLAG_SWAP_BYTES               0x02
 
 MODBUS_API int modbus_set_slave(modbus_t *ctx, int slave);
 MODBUS_API int modbus_get_slave(modbus_t *ctx);

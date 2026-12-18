@@ -63,6 +63,7 @@
 // clang-format on
 
 #include "modbus-private.h"
+#include "modbus_e2e_helper_macros.h"
 
 #include "modbus-tcp-private.h"
 #include "modbus-tcp.h"
@@ -86,7 +87,8 @@ static int _modbus_tcp_init_win32(void)
 
 static int _modbus_set_slave(modbus_t *ctx, int slave)
 {
-    int max_slave = (ctx->quirks & MODBUS_QUIRK_MAX_SLAVE) ? 255 : 247;
+    const int max_slave = (ctx->quirks & MODBUS_QUIRK_MAX_SLAVE)
+        ? MODBUS_EXTENDED_MAX_SLAVE : MODBUS_NORMAL_MAX_SLAVE;
 
     /* Broadcast address is 0 (MODBUS_BROADCAST_ADDRESS) */
     if (slave >= 0 && slave <= max_slave) {
@@ -688,7 +690,7 @@ int modbus_tcp_pi_listen(modbus_t *ctx, int nb_connection)
     }
 
     if (ctx_tcp_pi->service[0] == 0) {
-        service = "502";
+        service = LIBMODBUS_E2E_STRINGIZE(MODBUS_TCP_DEFAULT_PORT);
     } else {
         service = ctx_tcp_pi->service;
     }
@@ -1087,7 +1089,7 @@ modbus_t *modbus_new_tcp_pi(const char *node, const char *service)
         ctx_tcp_pi->service = strdup(service);
     } else {
         /* Default Modbus port number */
-        ctx_tcp_pi->service = strdup("502");
+        ctx_tcp_pi->service = strdup(LIBMODBUS_E2E_STRINGIZE(MODBUS_TCP_DEFAULT_PORT));
     }
 
     if (ctx_tcp_pi->service == NULL) {
@@ -1099,4 +1101,38 @@ modbus_t *modbus_new_tcp_pi(const char *node, const char *service)
     ctx_tcp_pi->t_id = 0;
 
     return ctx;
+}
+
+int modbus_is_any_tcp(const modbus_t *ctx, int *result)
+{
+    if (ctx == NULL || result == NULL) {
+        errno = EINVAL;
+        return -1;
+    }
+
+    *result = ctx->backend == &_modbus_tcp_backend
+              || ctx->backend == &_modbus_tcp_pi_backend;
+    return 0;
+}
+
+int modbus_is_tcpv4_only(const modbus_t *ctx, int *result)
+{
+    if (ctx == NULL || result == NULL) {
+        errno = EINVAL;
+        return -1;
+    }
+
+    *result = ctx->backend == &_modbus_tcp_backend;
+    return 0;
+}
+
+int modbus_is_tcp_pi(const modbus_t *ctx, int *result)
+{
+    if (ctx == NULL || result == NULL) {
+        errno = EINVAL;
+        return -1;
+    }
+
+    *result = ctx->backend == &_modbus_tcp_pi_backend;
+    return 0;
 }
