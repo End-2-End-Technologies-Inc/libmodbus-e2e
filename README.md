@@ -145,7 +145,7 @@ for that purpose in the future.
    git push
    ```
 
-3. Test package build, fix any issues.
+3. Test package build (see further instructions in this document), fix any issues.
 
 4. Make sure all your changes committed and pushed.
 
