@@ -31,8 +31,9 @@ MODBUS_BEGIN_DECLS
 #endif
 #endif
 
-#define MODBUS_TCP_DEFAULT_PORT 502
-#define MODBUS_TCP_SLAVE        0xFF
+#define MODBUS_TCP_DEFAULT_PORT           502
+#define MODBUS_TCP_DEFAULT_SECURE_PORT    802
+#define MODBUS_TCP_SLAVE                  0xFF
 
 /* Modbus_Application_Protocol_V1_1b.pdf Chapter 4 Section 1 Page 5
  * TCP MODBUS ADU = 253 bytes + MBAP (7 bytes) = 260 bytes
