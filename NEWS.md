@@ -1,8 +1,19 @@
 # NEWS
 
+## libmodbus-e2e 1.1.1 (not released yet)
+
+Changes integrated from the upstream libmodbus:
+
+- No upstream changes integrated so far.
+
+Additional changes made by End 2 End Technologies LLC:
+
+- Added constant `MODBUS_TCP_DEFAULT_SECURE_PORT`.
+- Added constant `MODBUS_READ_REGISTERS_FLAG_NONE`.
+
 ## libmodbus-e2e 1.1.0 (2026-10-01)
 
-- Synchronized with upstream version 3.2.0.
+- Synchronized with upstream libmodbus version 3.2.0.
 
 ## libmodbus 3.2.0 (2026-07-02)
 
