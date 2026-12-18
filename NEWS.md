@@ -1,6 +1,6 @@
 # NEWS
 
-## libmodbus-e2e 1.1.1 (not released yet)
+## libmodbus-e2e 1.x.y (not released yet)
 
 Changes integrated from the upstream libmodbus:
 
