@@ -93,7 +93,6 @@ Additional changes made by End 2 End Technologies LLC:
 - Many documentation fixes and typo corrections.
 - Add coverage target and helper script.
 
-
 ## libmodbus-e2e 1.0.2 (2025-10-03)
 
 - Applied original Debain package patches.
@@ -377,7 +376,7 @@ sequences. Windows support still broken.
 - Check return value of autoreconf. Thanks to Lauri Nurmi
 - Constant for broacast and test ordering
 - Fix the fix of device string check
-- Various changes to try to improve _broken_ Windows support
+- Various changes to try to improve *broken* Windows support
 - Try to fix MinGW compilation
 - Portable use of bswap_32
 - Improve support of MacOS X
@@ -509,9 +508,9 @@ RTS flow control.
 - Enable RS485 support only when available
 - Export modbus_set/get_serial_mode functions on all platforms
 - API change for read/write multiple registers function:
-    - modbus_read_and_write_registers -> modbus_write_and_read_registers The
-      function name was confusing because the write operation is performed
-      before the read. Take care to swap the arguments in the migration process.
+  - modbus_read_and_write_registers -> modbus_write_and_read_registers The
+    function name was confusing because the write operation is performed
+    before the read. Take care to swap the arguments in the migration process.
 - Documentation of modbus*write_and_read_registers, modbus_mapping_new/free,
   report_slave_id. modbus_get_byte_from_bits, modbus_set_bits_from_byte(s),
   modbus*[gs]et_float, modbus_reply and modbus_reply_exception.
@@ -531,13 +530,13 @@ RTS flow control.
   modbus_receive_confirmation)
 - Fix flush function of TCP backend on Windows
 - API changes for server/slave:
-    - modbus_receive doesn't take socket/fd argument anymore
-    - new function modbus_set_socket to set socket/fd
+  - modbus_receive doesn't take socket/fd argument anymore
+  - new function modbus_set_socket to set socket/fd
 - API changes for timeout functions:
-    - modbus_get_timeout_begin -> modbus_get_response_timeout
-    - modbus_set_timeout_begin -> modbus_set_response_timeout
-    - modbus_get_timeout_end -> modbus_get_byte_timeout
-    - modbus_set_timeout_end -> modbus_set_byte_timeout
+  - modbus_get_timeout_begin -> modbus_get_response_timeout
+  - modbus_set_timeout_begin -> modbus_set_response_timeout
+  - modbus_get_timeout_end -> modbus_get_byte_timeout
+  - modbus_set_timeout_end -> modbus_set_byte_timeout
 - Fix longstanding limitation of server to wait forever
 - New functions modbus_set/get_serial_mode by Manfred Gruber and Stéphane
   Raimbault for RS485 communications
@@ -554,9 +553,9 @@ RTS flow control.
   modbus_reply_exception()
 - New function modbus_get_header_length(modbus_t \*ctx)
 - New functions to manipulate data:
-    - MODBUS_GET_INT32_FROM_INT16
-    - MODBUS_GET_INT16_FROM_INT8
-    - MODBUS_SET_INT16_TO_INT8
+  - MODBUS_GET_INT32_FROM_INT16
+  - MODBUS_GET_INT16_FROM_INT8
+  - MODBUS_SET_INT16_TO_INT8
 - Fix GH-2. Read/write were swapped in \_FC_READ_AND_WRITE_REGISTERS
 - Install an ignore handler for SIGPIPE on \*BSD Original patch by Jason Oster.
 - Fix closing of Win32 socket. Reported by Petr Parýzek.
