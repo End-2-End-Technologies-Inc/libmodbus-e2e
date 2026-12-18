@@ -45,7 +45,7 @@ successful. Otherwise it shall return -1 and set errno.
 - [modbus_write_register](modbus_write_register.md)
 - [modbus_write_registers](modbus_write_registers.md)
 
-## Copyright
+## Copyright Notices
 
 This page is added by End 2 End Technologies, LLC.
 

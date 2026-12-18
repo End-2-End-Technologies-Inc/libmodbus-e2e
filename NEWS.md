@@ -11,6 +11,10 @@ Additional changes made by End 2 End Technologies LLC:
 - Added constant `MODBUS_TCP_DEFAULT_SECURE_PORT`.
 - Added constant `MODBUS_READ_REGISTERS_FLAG_NONE`.
 - Added constants `MODBUS_NORMAL_MAX_SLAVE` and `MODBUS_EXTENDED_MAX_SLAVE`.
+- Added new function `modbus_is_any_tcp()`.
+- Added new function `modbus_is_tcpv4_only()`.
+- Added new function `modbus_is_tcp_pi()`.
+- Added new function `modbus_is_rtu()`.
 
 ## libmodbus-e2e 1.1.0 (2026-10-01)
 
@@ -715,3 +719,10 @@ Other changes:
 
 - FIX Compilation GCC-4.0
 - Project name in autogen.sh
+
+## Copyright Notice
+
+This document is edited by End 2 End Technologies, LLC.
+
+Copyright (c) Stéphane Raimbault <stephane.raimbault@gmail.com> and/or contributors.
+Copyright (c) End 2 End Technologies, LLC., 2025-2026. All rights reserved.

@@ -1101,3 +1101,37 @@ modbus_t *modbus_new_tcp_pi(const char *node, const char *service)
 
     return ctx;
 }
+
+int modbus_is_any_tcp(const modbus_t *ctx, int *result)
+{
+    if (ctx == NULL || result == NULL) {
+        errno = EINVAL;
+        return -1;
+    }
+
+    *result = ctx->backend == &_modbus_tcp_backend
+              || ctx->backend == &_modbus_tcp_pi_backend;
+    return 0;
+}
+
+int modbus_is_tcpv4_only(const modbus_t *ctx, int *result)
+{
+    if (ctx == NULL || result == NULL) {
+        errno = EINVAL;
+        return -1;
+    }
+
+    *result = ctx->backend == &_modbus_tcp_backend;
+    return 0;
+}
+
+int modbus_is_tcp_pi(const modbus_t *ctx, int *result)
+{
+    if (ctx == NULL || result == NULL) {
+        errno = EINVAL;
+        return -1;
+    }
+
+    *result = ctx->backend == &_modbus_tcp_pi_backend;
+    return 0;
+}

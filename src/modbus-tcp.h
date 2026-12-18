@@ -48,6 +48,10 @@ MODBUS_API modbus_t *modbus_new_tcp_pi(const char *node, const char *service);
 MODBUS_API int modbus_tcp_pi_listen(modbus_t *ctx, int nb_connection);
 MODBUS_API int modbus_tcp_pi_accept(modbus_t *ctx, int *s);
 
+MODBUS_API int modbus_is_any_tcp(const modbus_t *ctx, int *result);
+MODBUS_API int modbus_is_tcpv4_only(const modbus_t *ctx, int *result);
+MODBUS_API int modbus_is_tcp_pi(const modbus_t *ctx, int *result);
+
 MODBUS_END_DECLS
 
 #endif /* MODBUS_TCP_H */

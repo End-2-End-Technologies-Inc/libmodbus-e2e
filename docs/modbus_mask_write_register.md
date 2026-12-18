@@ -34,7 +34,7 @@ errno.
 - [modbus_read_registers2](modbus_read_registers2.md)
 - [modbus_write_registers](modbus_write_registers.md)
 
-## Copyright
+## Copyright Notices
 
 This page is modified by End 2 End Technologies, LLC.
 
