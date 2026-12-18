@@ -63,6 +63,7 @@
 // clang-format on
 
 #include "modbus-private.h"
+#include "modbus_e2e_helper_macros.h"
 
 #include "modbus-tcp-private.h"
 #include "modbus-tcp.h"
@@ -689,7 +690,7 @@ int modbus_tcp_pi_listen(modbus_t *ctx, int nb_connection)
     }
 
     if (ctx_tcp_pi->service[0] == 0) {
-        service = "502";
+        service = LIBMODBUS_E2E_STRINGIZE(MODBUS_TCP_DEFAULT_PORT);
     } else {
         service = ctx_tcp_pi->service;
     }
@@ -1088,7 +1089,7 @@ modbus_t *modbus_new_tcp_pi(const char *node, const char *service)
         ctx_tcp_pi->service = strdup(service);
     } else {
         /* Default Modbus port number */
-        ctx_tcp_pi->service = strdup("502");
+        ctx_tcp_pi->service = strdup(LIBMODBUS_E2E_STRINGIZE(MODBUS_TCP_DEFAULT_PORT));
     }
 
     if (ctx_tcp_pi->service == NULL) {
