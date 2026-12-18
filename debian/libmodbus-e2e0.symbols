@@ -80,3 +80,7 @@ libmodbus_e2e.so.0 libmodbus-e2e0 #MINVER#
  modbus_get_indication_timeout@Base 1.0.2
  modbus_set_indication_timeout@Base 1.0.2
  modbus_get_slave@Base 1.0.2
+ modbus_is_any_tcp@Base 1.2.0
+ modbus_is_tcpv4_only@Base 1.2.0
+ modbus_is_tcp_pi@Base 1.2.0
+ modbus_is_rtu@Base 1.2.0
