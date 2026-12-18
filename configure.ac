@@ -16,7 +16,7 @@
 #
 
 m4_define([libmodbus_e2e_version_major], [1])
-m4_define([libmodbus_e2e_version_minor], [1])
+m4_define([libmodbus_e2e_version_minor], [2])
 m4_define([libmodbus_e2e_version_micro], [0])
 
 m4_define([libmodbus_release_status],
@@ -55,10 +55,10 @@ AC_SUBST(LIBMODBUS_E2E_VERSION)
 
 # ABI version
 # http://www.gnu.org/software/libtool/manual/html_node/Updating-version-info.html
-# 1:0:1 maps to libmodbus_e2e.so.0.1.0
-LIBMODBUS_E2E_LD_CURRENT=1
+# 2:0:2 maps to libmodbus_e2e.so.0.2.0
+LIBMODBUS_E2E_LD_CURRENT=2
 LIBMODBUS_E2E_LD_REVISION=0
-LIBMODBUS_E2E_LD_AGE=1
+LIBMODBUS_E2E_LD_AGE=2
 LIBMODBUS_E2E_LT_VERSION_INFO=$LIBMODBUS_E2E_LD_CURRENT:$LIBMODBUS_E2E_LD_REVISION:$LIBMODBUS_E2E_LD_AGE
 AC_SUBST(LIBMODBUS_E2E_LT_VERSION_INFO)
 
