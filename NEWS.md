@@ -4,7 +4,7 @@
 
 Changes integrated from the upstream [libmodbus](https://github.com/stephane/libmodbus):
 
-- Not meged yet: [Fix freeaddrinfo(NULL) in _modbus_tcp_pi_connect](https://github.com/stephane/libmodbus/pull/853)
+- (not merged yet in upstream) [Fix freeaddrinfo(NULL) in _modbus_tcp_pi_connect](https://github.com/stephane/libmodbus/pull/853)
 
 Additional changes made by End 2 End Technologies LLC:
 
