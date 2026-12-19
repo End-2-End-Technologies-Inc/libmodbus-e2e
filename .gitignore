@@ -56,7 +56,7 @@ tests/stamp-h2
 # Merge/rebase leftovers
 *.orig
 
-# Configuration tests by VS Code Maketools
+# Configuration tests by VS Code Maketools or autotools
 confdefs.h
 conftest
 conftest.c
