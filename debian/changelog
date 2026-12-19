@@ -1,6 +1,6 @@
 libmodbus-e2e (1.2.1-1) unstable; urgency=medium
 
-  * Integrate not merged yet PR 853 from upstream libmodus.
+  * Integrated not merged yet PR 853 from upstream libmodus.
   * Minor documentation fixes.
   * Other minor fixes.
 
