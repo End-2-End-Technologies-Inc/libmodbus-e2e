@@ -1,5 +1,6 @@
 /*
  * Copyright © Stéphane Raimbault <stephane.raimbault@gmail.com>
+ * Copyright © End 2 End Technologies, LLC., 2026.
  *
  * SPDX-License-Identifier: LGPL-2.1-or-later
  */
@@ -502,7 +503,9 @@ static int _modbus_tcp_pi_connect(modbus_t *ctx)
         break;
     }
 
-    freeaddrinfo(ai_list);
+    if (ai_list != NULL) {
+        freeaddrinfo(ai_list);
+    }
 
     if (new_s < 0) {
         return -1;
@@ -776,7 +779,10 @@ int modbus_tcp_pi_listen(modbus_t *ctx, int nb_connection)
         new_s = s;
         break;
     }
-    freeaddrinfo(ai_list);
+
+    if (ai_list != NULL) {
+        freeaddrinfo(ai_list);
+    }
 
     if (new_s < 0) {
         return -1;
