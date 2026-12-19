@@ -1,3 +1,11 @@
+libmodbus-e2e (1.2.1-1) unstable; urgency=medium
+
+  * Integrate not merged yet PR 853 from upstream libmodus.
+  * Minor documentation fixes.
+  * Other minor fixes.
+
+ -- End 2 End Technologies LLC <support@e2etechinc.com>  Sat, 19 Dec 2026 08:00:00 +0000
+
 libmodbus-e2e (1.2.0-1) unstable; urgency=medium
 
   * Added new functions and constants.
